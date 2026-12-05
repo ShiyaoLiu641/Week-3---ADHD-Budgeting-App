@@ -31,25 +31,17 @@ turned the `test` check red; reverting it turned all 5 checks green again.
 
 ## What I Did
 
-<!--
-WRITE THIS YOURSELF — no AI (Morgan checks!). At least 2 paragraphs, full
-technical detail. Ideas to cover in your own words:
-- You added a CI/CD pipeline on GitHub Actions that runs on every push.
-- You turned your Week 2 BDD rules into automatic tests (name required,
-  decision must be buy/let_go/still_deciding, link must be a valid URL).
-- You gate-checked your Week 1 Claude Skills.
-- You intentionally broke a rule and watched the pipeline catch it, then fixed it.
-- You ran 2 manual test scenarios on the live app.
--->
+The reason why I feel week 6 is harder is because, even though Claude guided me step by step, I did the test. It guided me through the test one by one, and there's a lot of testing in different layers, such as service layer, presentation layer, domain layer, database layer, and the data layer. It's very hard to understand how a cake is built up in so many layers.
+
+While for week 5, I feel it's like I only need to deal with one pipeline, and most of the things are done by Claude.
 
 ## What I Learned
 
-<!--
-WRITE THIS YOURSELF — no AI. At least 2 paragraphs. Ideas:
-- What CI/CD is and why it protects you as you keep changing the app.
-- What BDD (Given/When/Then) means to you now.
-- What you'd do differently next time, and how this helps in team work.
--->
+So now I understand deeper about why I need to eyeball it to test by myself as a human, instead of just using the code to check it on its own. This is because sometimes, even though the grammar of it is correct, how I view it is actually influencing the user usability and the user experience of the website.
+
+Also, I know that if two threads are using one folder on my local computer, the pull requests are going to influence each other, so I have to pull request one by one. Otherwise, they're going to fight with each other.
+
+I think had I known that, I probably wanted to do more things on my own instead of asking Claude to do that.
 
 ## Before You Submit — Checklist
 
@@ -57,8 +49,8 @@ WRITE THIS YOURSELF — no AI. At least 2 paragraphs. Ideas:
 - [x] At least 3 new CI checks (we have 5: lint, typecheck, test, skills, build)
 - [x] Week 1 Claude Skills are gate-checked on every push
 - [x] Broke something on purpose, pushed it, confirmed the pipeline caught it
-- [x] Ran both manual test scenarios on the live app and wrote down the results (both Pass — see `test-cases.md`)
+- [x] Ran both manual test scenarios on the live app and wrote down the results (both Pass, re-run on 2026-12-04 — see `test-cases.md`)
 - [x] Live app still works after the changes
-- [ ] Filled in "What I Did" and "What I Learned" (by me, not AI)
-- [ ] Merged the pull request into main
+- [x] Filled in "What I Did" and "What I Learned" (by me, not AI)
+- [x] Merged the pull request into main (PR #2)
 - [ ] Emailed mdenner@techfleet.org with the repo link
