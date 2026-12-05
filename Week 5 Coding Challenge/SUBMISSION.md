@@ -8,7 +8,7 @@
 
 ## Documents
 
-1. Notion document links: <!-- paste your Week 2 specs / BDD if you have them -->
+1. Notion document links: Week 2 specs and BDD scenarios — https://www.notion.so/4020aebef1d88138ba9dc37cf4c8a3fb
 2. Other document links:
    - CI/CD workflow: `.github/workflows/ci.yml`
    - Manual test cases: `Week 5 Coding Challenge/test-cases.md`
@@ -53,4 +53,4 @@ I think had I known that, I probably wanted to do more things on my own instead 
 - [x] Live app still works after the changes
 - [x] Filled in "What I Did" and "What I Learned" (by me, not AI)
 - [x] Merged the pull request into main (PR #2)
-- [ ] Emailed mdenner@techfleet.org with the repo link
+- [x] Emailed mdenner@techfleet.org with the repo link
