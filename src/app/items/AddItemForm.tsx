@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
@@ -26,7 +26,6 @@ const waitOptions: { value: string; labelKey: TranslationKey }[] = [
 
 export default function AddItemForm() {
   const t = useT();
-  const [state, formAction, pending] = useActionState(createItem, initialState);
   // Whether the form is expanded. Starts collapsed to keep the list clean.
   const [open, setOpen] = useState(false);
   // Controlled value of the "Revisit after" dropdown, so we can reset it
@@ -34,14 +33,21 @@ export default function AddItemForm() {
   const [revisit, setRevisit] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
 
-  // After a successful save: clear fields, reset the dropdown, and collapse.
-  useEffect(() => {
-    if (state.ok) {
-      formRef.current?.reset();
-      setRevisit("");
-      setOpen(false);
-    }
-  }, [state]);
+  // Run the save, then (only if it worked) clear fields, reset the dropdown,
+  // and collapse. Doing this right after the save, instead of in a useEffect,
+  // avoids an extra re-render.
+  const [state, formAction, pending] = useActionState(
+    async (prev: ItemFormState, formData: FormData) => {
+      const result = await createItem(prev, formData);
+      if (result.ok) {
+        formRef.current?.reset();
+        setRevisit("");
+        setOpen(false);
+      }
+      return result;
+    },
+    initialState
+  );
 
   // Today's date (YYYY-MM-DD), used to block picking a day in the past.
   const today = new Date().toISOString().slice(0, 10);

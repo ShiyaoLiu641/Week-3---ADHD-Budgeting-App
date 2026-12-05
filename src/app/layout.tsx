@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist } from "next/font/google";
 import Providers from "./providers";
 import { getLang } from "@/i18n/server";
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
     "A calm, number-free way to pause before a purchase, wait, and decide.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   const lang = await getLang();
   return (
     <html lang={lang} className={geistSans.variable} suppressHydrationWarning>

@@ -2,6 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import {
+  isValidItemName,
+  isValidLink,
+  isValidDecision,
+  revisitDateFromDays,
+} from "@/lib/validation";
 
 export type ItemFormState = { error?: string; ok?: number };
 
@@ -17,8 +23,13 @@ export async function createItem(
   const revisitDate = String(formData.get("revisitDate") ?? "").trim();
 
   // Keep the user's typed input and show a plain message if name is empty.
-  if (!name) {
+  if (!isValidItemName(name)) {
     return { error: "Please type what you want to park." };
+  }
+
+  // If a link was typed, it must be a real web address.
+  if (!isValidLink(link)) {
+    return { error: "That link doesn't look like a web address (it should start with http:// or https://)." };
   }
 
   const supabase = await createClient();
@@ -30,7 +41,7 @@ export async function createItem(
   }
 
   // Work out the revisit date. A specific calendar date wins; otherwise
-  // turn "wait N days" into a date. Either one is optional.
+  // turn "wait N days" into a date (tested rule). Either one is optional.
   let revisit_at: string | null = null;
   if (revisitDate) {
     // "T09:00:00" (no Z) is parsed as local time, avoiding an off-by-one-day
@@ -38,12 +49,7 @@ export async function createItem(
     const d = new Date(`${revisitDate}T09:00:00`);
     if (!Number.isNaN(d.getTime())) revisit_at = d.toISOString();
   } else {
-    const days = Number(revisitDays);
-    if (revisitDays && !Number.isNaN(days) && days > 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      revisit_at = d.toISOString();
-    }
+    revisit_at = revisitDateFromDays(revisitDays);
   }
 
   const { error } = await supabase.from("items").insert({
@@ -66,8 +72,7 @@ export async function createItem(
 export async function setDecision(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const decision = String(formData.get("decision") ?? "");
-  const allowed = ["buy", "let_go", "still_deciding"];
-  if (!id || !allowed.includes(decision)) return;
+  if (!id || !isValidDecision(decision)) return;
 
   const supabase = await createClient();
   // Row Level Security makes sure a user can only change their own rows.

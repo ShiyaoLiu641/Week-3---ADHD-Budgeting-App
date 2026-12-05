@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
 import Typography from "@mui/material/Typography";
@@ -19,15 +19,15 @@ const initialState: DeleteAllState = {};
 export default function DangerZone({ hasItems }: { hasItems: boolean }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  // Run the delete, then close the dialog only if it actually worked.
   const [state, formAction, pending] = useActionState(
-    deleteAllItems,
+    async (prev: DeleteAllState, formData: FormData) => {
+      const result = await deleteAllItems(prev, formData);
+      if (result.ok) setOpen(false);
+      return result;
+    },
     initialState
   );
-
-  // Close the dialog once the data is actually deleted.
-  useEffect(() => {
-    if (state.ok) setOpen(false);
-  }, [state]);
 
   return (
     <Box sx={{ mt: 6 }}>
