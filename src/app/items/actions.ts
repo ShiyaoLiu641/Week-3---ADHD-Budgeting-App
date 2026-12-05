@@ -20,6 +20,7 @@ export async function createItem(
   const link = String(formData.get("link") ?? "").trim();
   const note = String(formData.get("note") ?? "").trim();
   const revisitDays = String(formData.get("revisitDays") ?? "").trim();
+  const revisitDate = String(formData.get("revisitDate") ?? "").trim();
 
   // Keep the user's typed input and show a plain message if name is empty.
   if (!isValidItemName(name)) {
@@ -39,8 +40,17 @@ export async function createItem(
     return { error: "Your session ended. Please log in again." };
   }
 
-  // Turn "wait N days" into an actual date, if chosen.
-  const revisit_at = revisitDateFromDays(revisitDays);
+  // Work out the revisit date. A specific calendar date wins; otherwise
+  // turn "wait N days" into a date (tested rule). Either one is optional.
+  let revisit_at: string | null = null;
+  if (revisitDate) {
+    // "T09:00:00" (no Z) is parsed as local time, avoiding an off-by-one-day
+    // shift from UTC midnight.
+    const d = new Date(`${revisitDate}T09:00:00`);
+    if (!Number.isNaN(d.getTime())) revisit_at = d.toISOString();
+  } else {
+    revisit_at = revisitDateFromDays(revisitDays);
+  }
 
   const { error } = await supabase.from("items").insert({
     user_id: user.id,
